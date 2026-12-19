@@ -17,13 +17,18 @@ using osu.Game.Rulesets.Hishigata.UI;
 using osu.Game.Rulesets.Mods;
 using osu.Game.Rulesets.Replays.Types;
 using osu.Game.Rulesets.Scoring;
+using osu.Game.Rulesets.Scoring.Legacy;
 using osu.Game.Rulesets.UI;
 using osuTK;
 
 namespace osu.Game.Rulesets.Hishigata
 {
-    public class HishigataRuleset : Ruleset
+    public class HishigataRuleset : Ruleset, ILegacyRuleset
     {
+        public ILegacyScoreSimulator CreateLegacyScoreSimulator() => new HishigataLegacyScoreSimulator();
+
+        public int LegacyID => 13;
+
         public override string RulesetAPIVersionSupported => CURRENT_RULESET_API_VERSION;
 
         public override string Description => "hishigata";
@@ -121,7 +126,7 @@ namespace osu.Game.Rulesets.Hishigata
                     Origin = Anchor.Centre,
                     Icon = FontAwesome.Solid.ChevronUp,
                     Size = new Vector2(25),
-                    Position = new Vector2(0,-2f)
+                    Position = new Vector2(0, -2f)
                 },
             }
         };
